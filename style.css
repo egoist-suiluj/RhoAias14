@@ -413,7 +413,7 @@ html {
     }
 
     .nav-link.active::after {
-        display: none;;
+        display: none;
     }
 }
 
