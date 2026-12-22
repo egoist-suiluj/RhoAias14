@@ -25,6 +25,32 @@
             <button id="skip-intro" class="skip-btn">[ SKIP_INTRO ]</button>
         </div>
 
+        <!-- Floating Cyber Navbar -->
+         <header class="site-header" id="siteHeader">
+            <nav class="nav-container" aria-label="Primary Navigation">
+                <a href="#home" class="brand-logo">RHOAIAS<span>.</span></a>
+
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="nav-link active">01 // HOME</a></li>
+                    <li><a href="#about" class="nav-link">02 // SPEC</a></li>
+                    <li><a href="#projects" class="nav-link">03 // BUILDS</a></li>
+                    <li><a href="#contact" class="nav-link">04 // LINK</a></li>
+                </ul>
+            </nav>
+         </header>
+
         <!-- Main Single-Page Content -->
         <main class="hero-section" id="home">
             <div class="hero-container">
@@ -46,6 +72,60 @@
                 </div>
             </div>
         </main>
+
+        <!-- ABOUT / SYSTEM SPEC SECTION -->
+         <section class="content-section reveal-on-scroll" id="about">
+            <div class="section-container">
+                <p class="section-kicker">SYS.SPEC // OPERATOR PROFILE</p>
+                <h2 class="section-title">About <span class="neon-text">The Build</span></h2>
+
+                <div class="spec-grid">
+                    <article class="cyber-card terminal-card">
+                        <div class="card-header">
+                            <span class="card-tag">OPERATOR.LOG</span>
+                            <span class="card-status">VERIFIED</span>
+                        </div>
+                        <p class="terminal-line">
+                            <span class="prompt">&gt;</span> Building software, solving problems, and experimenting with technology.
+                        </p>
+                        <p class="terminal-line">
+                            <span class="prompt">&gt;</span> Creating tools, applications, and solutions that turn imagination into reality.
+                        </p>
+                    </article>
+
+                    <article class="cyber-card">
+                        <div class="card-header">
+                            <span class="card-tag">CORE_STACK</span>
+                            <span class="card-status">ACTIVE</span>
+                        </div>
+                        <ul class="chip-list">
+                            <li>HTML / CSS / JS</li>
+                            <li>Python</li>
+                            <li>PHP</li>
+                            <li>SQL</li>
+                            <li>Linux / CLI</li>
+                        </ul>
+                    </article>
+                    
+                    <article class="cyber-card">
+                        <div class="card-header">
+                            <span class="card-tag">DESIGN_DIRECTIVE</span>
+                            <span class="card-status">ONLINE</span>
+                        </div>
+                        <p class="card-copy">
+                            Where logic meets creativity. Crafting efficient systems, intuitive experiences, and solutions without unnecessary complexity.
+                        </p>
+                    </article>
+
+                    <article class="cyber-card">
+                        <div class="card-header">
+                            <span class="card-tag">DESIGN_DIRECTIVE</span>
+                            <span class=""></span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+         </section>
 
         <script src="script.js" defer></script>
     </body>
