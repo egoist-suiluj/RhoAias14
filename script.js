@@ -35,3 +35,43 @@ window.addEventListener('mousemove', (e) => {
     cursorGlow.style.left = `${e.clientX}px`;
     cursorGlow.style.top = `${e.clientY}px`;
 });
+
+const siteHeader = document.getElementById('siteHeader');
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+const navItems = document.querySelectorAll('.nav-link');
+const revealSections = document.querySelectorAll('.reveal-on-scroll');
+
+// Mobile menu toggle
+menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+// Isara ang mobile menu kapag may pinindot na link
+navItems.forEach((link) => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+    });
+});
+
+// Header depth on scroll
+window.addEventListener('scroll', () => {
+    siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+});
+
+// Scroll reveal gamit ang IntersectionObserver
+const sectionObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                sectionObserver.unobserve(entry.target);
+            }
+        });
+    },
+    { threshold: 0.15 }
+);
+
+revealSections.forEach((section) => sectionObserver.observe(section));
