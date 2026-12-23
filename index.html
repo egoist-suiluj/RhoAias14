@@ -120,6 +120,90 @@
             </div>
          </section>
 
+         <!-- Projects / Builds section -->
+         <section class="content-section reveal-on-scroll" id="projects">
+            <div class="section-container">
+                <p class="section-kicker">SYS.BUILDS // ARCHIVE</p>
+                <h2 class="section-title">Selected <span class="neon-text">Projects</span></h2>
+
+                <div class="filter-bar" role="group" aria-label="Filter projects">
+                    <button type="button" class="filter-btn active" data-filter="all">ALL</button>
+                    <button type="button" class="filter-btn" data-filter="web">WEB</button>
+                    <button type="button" class="filter-btn" data-filter="tools">TOOLS</button>
+                    <button type="button" class="filter-btn" data-filter="ai">AI</button>
+                </div>
+
+                <div class="projects-grid">
+                    <article 
+                        class="cyber-card project-card"
+                        data-category="tools"
+                        data-title="TypiPat"
+                        data-stack="Chrome Extention • Python / PyQt6 • JSON"
+                        data-summary="Music-themed text expander with a popup interface and dedicated page for creating and managing saved templates."
+                        data-link="#projects"
+                        >
+                            <div class="card-header">
+                                <span class="card-tag">BUILD_01 // TOOLS</span>
+                                <span class="card-status">SHIPPED</span>
+                            </div>
+                            <h3 class="project-title">TypiPat</h3>
+                            <p class="card-copy">Music-inspired Chrome extension for creating, saving, and managing reusable text templates.</p>
+                            <button type="button" class="project-inspect">INSPECT_SPEC</button>
+                    </article>
+
+                    <article 
+                        class="cyber-card project-card"
+                        data-category="ai"
+                        data-title="Ventify"
+                        data-stack="Flask • Gemini API • Flutter"
+                        data-summary="Conversational web and mobile interface built around rapid prompt workflows and clean state handling"
+                        data-link="#projects"
+                        >
+                            <div class="card-header">
+                                <span class="card-tag">BUILD_02 // AI</span>
+                                <span class="card-status">PROTOTYPE</span>
+                            </div>
+                            <h3 class="project-title">Ventify</h3>
+                            <p class="card-copy">AI chat client uniting a lightweight backend with cross-device UI.</p>
+                            <button type="button" class="project-inspect">INSPECT_SPEC</button>
+                    </article>
+
+                    <article 
+                        class="cyber-card project-card"
+                        data-category="web"
+                        data-title="Leave Monitoring System"
+                        data-stack="PHP • MariaDB / SQLite • Vanilla JS"
+                        data-summary="Single-page operational dashboard focused on clear status tracking without heavy frontend frameworks."
+                        data-link="#projects"
+                        >
+                            <div class="card-header">
+                                <span class="card-tag">BUILD_03 // WEB</span>
+                                <span class="card-status">IN_DEV</span>
+                            </div>
+                            <h3 class="project-title">Leave Hub</h3>
+                            <p class="card-copy">An internal tool designed to streamline employee leave tracking and management.</p>
+                            <button type="button" class="project-inspect">INSPECT_SPEC</button>
+                    </article>
+                </div>
+            </div>
+         </section>
+
+         <!-- Project Modal -->
+         <div class="cyber-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-panel">
+                <div class="card-header">
+                    <span class="card-tag" id="modalStack">STACK</span>
+                    <button type="button" class="modal-close" id="modalClose" aria-label="Close Modal">[ X ]</button>
+                </div>
+                <h3 class="project-title" id="modalTitle">Project Title</h3>
+                <p class="card-copy" id="modalSummary"></p>
+                <div class="modal-footer">
+                    <a href="#projects" class="btn btn-primary" id="modalLink">OPEN_ARCHIVE</a>
+                </div>
+            </div>
+         </div>
+
         <script src="script.js" defer></script>
     </body>
 </html>
