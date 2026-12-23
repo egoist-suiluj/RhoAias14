@@ -75,3 +75,59 @@ const sectionObserver = new IntersectionObserver(
 );
 
 revealSections.forEach((section) => sectionObserver.observe(section));
+
+// Project filters
+const filterButtons = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+function applyProjectFilter(category) {
+    projectCards.forEach((card) => {
+        const matches = category === 'all' || card.dataset.category === category;
+        card.classList.toggle('is-hidden', !matches);
+    });
+}
+
+filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        const selected = button.dataset.filter;
+        filterButtons.forEach((btn) => btn.classList.toggle('active', btn === button));
+        applyProjectFilter(selected);
+    });
+});
+
+// Project Modal
+const projectModal = document.getElementById('projectModal');
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalClose = document.getElementById('modalClose');
+const modalStack = document.getElementById('modalStack');
+const modalTitle = document.getElementById('modalTitle');
+const modalSummary = document.getElementById('modalSummary');
+const modalLink = document.getElementById('modalLink');
+
+function openProjectModal(card) {
+    modalStack.textContent = card.dataset.stack || 'SPEC';
+    modalTitle.textContent = card.dataset.title || 'Project';
+    modalSummary.textContent = card.dataset.summary || '';
+    modalLink.href = card.dataset.link || '#projects'
+    projectModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal() {
+    projectModal.hidden = true;
+    document.body.style.overflow = '';
+}
+
+projectCards.forEach((card) => {
+    const inspectBtn = card.querySelector('.project-inspect');
+    inspectBtn.addEventListener('click', () => openProjectModal(card));
+});
+
+modalClose.addEventListener('click', closeProjectModal);
+modalBackdrop.addEventListener('click', closeProjectModal);
+
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !projectModal.hidden) {
+        closeProjectModal();
+    }
+});
