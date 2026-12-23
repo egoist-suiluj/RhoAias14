@@ -508,3 +508,103 @@ html {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* Projects Grid & Filters */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.75rem;
+}
+
+.filter-btn {
+    background: rgba(15, 20, 34, 0.72);
+    color: var(--text-muted);
+    border: 1px solid rgba(0, 243, 255, 0.25);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1rem;
+    padding: 0.55rem 1rem;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    color: var(--bg-dark);
+    background: var(--neon-cyan);
+    border: var(--neon-cyan);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 1.25rem;
+}
+
+.project-card.is-hidden {
+    display: none;
+}
+
+.project-inspect {
+    margin-top: 1.5rem;
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid rgba(0, 243, 255, 0.45);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    padding: 0.55rem 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.project-inspect:hover {
+    background: rgba(0, 243, 255, 0.14);
+    box-shadow: 0 0 14px rgba(0, 243, 255, 0.28);
+}
+
+/* Modal */
+.cyber-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+}
+
+.cyber-modal[hidden] {
+    display: none;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 4, 8, 0.78);
+    backdrop-filter: blur(6px);
+}
+
+.modal-panel {
+    position: relative;
+    z-index: 1;
+    width: min(560px, 100%);
+    background: #0c101b;
+    border: 1px solid rgba(0, 243, 255, 0.5);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    padding: 1.5rem;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 calc(100% - 16px));
+}
+
+.modal-close {
+    background: transparent;
+    border: 0;
+    color: var(--neon-pink);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.modal-footer {
+    margin-top: 1.4rem;
+}
