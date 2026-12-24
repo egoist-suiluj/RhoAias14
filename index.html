@@ -206,6 +206,61 @@
             </div>
          </section>
 
+         <!-- Contact / Link Section -->
+          <section class="content-section reveal-on-scroll" id="contact">
+            <div class="section-container">
+                <p class="section-kicker">SYS.LINK // TRANSMISSION</p>
+                <h2 class="section-title">OPEN <span class="neon-text">Channel</span></h2>
+            
+
+             <div class="contact-grid">
+                <div class="cyber-card contact-card">
+                    <div class="card-header">
+                        <span class="card-tag">DIRECT_COMMS</span>
+                        <span class="card-status">READY</span>
+                    </div>
+                    <p class="card-copy">
+                        For architecture notes, builds, or collaborations, send a direct transmission or copy the handle below.
+                    </p>
+
+                    <div class="copy-row">
+                        <code class="handle-text" id="contactEmail">egoist.suliuj@gmail.com</code>
+                        <button type="button" class="copy-btn" id="copyEmailBtn">COPY</button>
+                    </div>
+
+                    <ul class="link-list">
+                        <li><a href="https://github.com/egoist-suiluj" target="_blank" rel="noopener noreferrer">GITHUB // EGOIST-SUILUJ</a></li>
+                        <li><a href="#home">DOMAIN // RHOAIAS.CLICK</a></li>
+                    </ul>
+                </div>
+
+                <form class="cyber-card contact-form" id="contactForm">
+                    <div class="card-header">
+                        <span class="card-tag">QUICK_DISPATCH</span>
+                        <span class="card-status">LOCAL_DRAFT</span>
+                    </div>
+
+                    <label class="field-label" for="senderName">CALLSIGN / NAME</label>
+                    <input class="field-input" id="senderName" name="name" type="text" placeholder="e.g. Operator" required />
+
+                    <label class="field-label" for="senderMessage">MESSAGE</label>
+                    <textarea class="field-textarea" id="senderMessage" name="message" rows="4" placeholder="Write your payload..." required></textarea>
+
+                    <button type="submit" class="btn btn-primary">SEND_DISPATCH</button>
+                    <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+          </div>
+          </section>
+
+          <!-- Footer -->
+           <footer class="site-footer">
+            <div class="section-container footer-row">
+                <p class="footer-copy">RHOAIAS.CLICK // BUILT WITH PURE HTML, CSS &amp; JS</p>
+                <a href="#home" class="back-to-top">[ RETURN_TOP ]</a>
+            </div>
+           </footer>
+
          <!-- Project Modal -->
          <div class="cyber-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
             <div class="modal-backdrop" id="modalBackdrop"></div>

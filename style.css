@@ -615,3 +615,140 @@ html {
 .modal-footer {
     margin-top: 1.4rem;
 }
+
+/* Contact & Footer */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
+.copy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 0.75rem 0.9rem;
+    background: rgba(7, 8, 13, 0.85);
+    border: 1px solid rgba(0, 243, 255, 0.25);
+}
+
+.handle-text {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--neon-cyan);
+    overflow-wrap: anywhere;
+}
+
+.copy-btn {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid rgba(0, 243, 255, 0.45);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    padding: 0.42rem 0.75rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+}
+
+.copy-btn:hover,
+.copy-btn.copied {
+    background: var(--neon-cyan);
+    color: var(--bg-dark);
+}
+
+.link-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    
+}
+
+.link-list a {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.link-list a:hover {
+    color: var(--neon-pink);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.field-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--neon-cyan);
+}
+
+.field-input,
+.field-textarea {
+    width: 100%;
+    background: rgba(7, 8, 13, 0.85);
+    color: var(--text-main);
+    border: 1px solid rgba(0, 243, 255, 0.25);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    padding: 0.75rem 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-input:focus,
+.field-textarea:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 12px rgba(0, 243, 255, 0.2);
+}
+
+.field-textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-feedback {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--neon-pink);
+    min-height: 1.2em;
+}
+
+.site-footer {
+    position: relative;
+    z-index: 3;
+    border-top: 1px solid rgba(0, 243, 255, 0.16);
+    padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
+    background: rgba(5, 6, 10, 0.85);
+}
+
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.footer-copy,
+.back-to-top {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.back-to-top:hover {
+    color: var(--neon-cyan);
+}
