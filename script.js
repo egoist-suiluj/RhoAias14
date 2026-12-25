@@ -108,7 +108,7 @@ function openProjectModal(card) {
     modalStack.textContent = card.dataset.stack || 'SPEC';
     modalTitle.textContent = card.dataset.title || 'Project';
     modalSummary.textContent = card.dataset.summary || '';
-    modalLink.href = card.dataset.link || '#projects'
+    modalLink.href = card.dataset.link || '#projects';
     projectModal.hidden = false;
     document.body.style.overflow = 'hidden';
 }
@@ -147,7 +147,7 @@ function copyContactEmail() {
             copyEmailBtn.textContent = 'COPY';
             copyEmailBtn.classList.remove('copied');
         }, 1800);
-    })
+    });
 }
 
 copyEmailBtn.addEventListener('click', copyContactEmail);
