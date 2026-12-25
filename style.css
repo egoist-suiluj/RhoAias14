@@ -391,15 +391,28 @@ html {
 }
 
 @media (max-width: 780px) {
+    .site-header {
+        clip-path: none;
+    }
+
     .menu-toggle {
         display: flex;
+        position: relative;
+        z-index: 95;
+    }
+
+    .menu-toggle:hover,
+    .menu-toggle:focus-visible {
+        border-color: var(--neon-cyan);
+        background: rgba(0, 243, 255, 0.35);
+        box-shadow: 0 0 12px rgba(0, 243, 255, 0.35);
     }
 
     .nav-links {
-        position: fixed;
-        top: 4.9rem;
-        left: 0.75rem;
-        right: 0.75rem;
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 0;
+        right: 0;
         z-index: 90;
         flex-direction: column;
         align-items: stretch;
@@ -410,11 +423,10 @@ html {
         overflow: hidden;
         opacity: 0;
         pointer-events: none;
-        transition: max-height 0.35s ease, opacity 0.25s ease;
+        transition: max-height 0.3s ease, opacity 0.2s ease;
     }
 
     .nav-links.open {
-        display: flex;
         max-height: 360px;
         opacity: 1;
         pointer-events: auto;
@@ -605,7 +617,7 @@ html {
     border: 1px solid rgba(0, 243, 255, 0.5);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     padding: 1.5rem;
-    clip-path: polygon(0 0, 100 100%, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 calc(100% - 16px));
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 calc(100% - 16px));
 }
 
 .modal-close {
@@ -624,7 +636,7 @@ html {
 /* Contact & Footer */
 .contact-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 1.25rem;
 }
 
@@ -729,14 +741,6 @@ html {
     min-height: 1.2em;
 }
 
-.site-footer {
-    position: relative;
-    z-index: 3;
-    border-top: 1px solid rgba(0, 243, 255, 0.16);
-    padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
-    background: rgba(5, 6, 10, 0.85);
-}
-
 .footer-row {
     display: flex;
     flex-wrap: wrap;
@@ -755,5 +759,49 @@ html {
 }
 
 .back-to-top:hover {
+    color: var(--neon-cyan);
+}
+
+.site-footer {
+    position: relative;
+    z-index: 3;
+    border-top: 1px solid rgba(0, 243, 255, 0.28);
+    padding: 1.75rem clamp(1.25rem, 4vw, 3rem);
+    background:
+        linear-gradient(90deg, rgba(0, 243, 255, 0.14), rgba(255, 0, 85, 0.12),
+        rgba(6, 6, 10, 0.92));
+}
+
+.footer-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.footer-top,
+.footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.footer-meta {
+    padding-top: 0.85rem;
+    border-top: 1px dashed rgba(0, 243, 255, 0.18);
+}
+
+.footer-telemetry {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08rem;
     color: var(--neon-cyan);
 }

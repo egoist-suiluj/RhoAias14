@@ -186,3 +186,45 @@ const spyObserver = new IntersectionObserver (
 );
 
 trackedSections.forEach((section) => spyObserver.observe(section));
+
+// Footer Telemetry
+const copyDomainBtn = document.getElementById('copyDomainBtn');
+const pingNodeBtn = document.getElementById('pingNodeBtn');
+const footerClock = document.getElementById('footerClock');
+const footerPing = document.getElementById('footerPing');
+
+function updateFooterClock() {
+    if (!footerClock) return;
+    const now = new Date();
+    footerClock.textContent = `SYS_CLOCK // ${now.toLocaleTimeString([], { hour12: false})}`;
+}
+
+if (copyDomainBtn && navigator.clipboard) {
+    copyDomainBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText('rhoaias.click').then(() => {
+            copyDomainBtn.textContent = 'COPIED';
+            copyDomainBtn.classList.add('copied');
+            setTimeout(() => {
+                copyDomainBtn.textContent = 'COPY_DOMAIN';
+                copyDomainBtn.classList.remove('copied');
+            }, 1600);
+        })
+        .catch((error) => {
+            console.error('Copy failed', error);
+        });
+    });
+}
+
+if (pingNodeBtn && footerPing) {
+    pingNodeBtn.addEventListener('click', () => {
+        const start = performance.now();
+        footerPing.textContent = 'STATUS // PROBING...';
+        requestAnimationFrame(() => {
+            const ms = Math.max(1, Math.round(performance.now() - start) + 11);
+            footerPing.textContent = `STATUS // ${ms}ms OK`;
+        });
+    });
+}
+
+updateFooterClock();
+setInterval(updateFooterClock, 1000);

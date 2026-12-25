@@ -138,7 +138,7 @@
                         class="cyber-card project-card"
                         data-category="tools"
                         data-title="TypiPat"
-                        data-stack="Chrome Extention • Python / PyQt6 • JSON"
+                        data-stack="Chrome Extension • Python / PyQt6 • JSON"
                         data-summary="Music-themed text expander with a popup interface and dedicated page for creating and managing saved templates."
                         data-link="#projects"
                         >
@@ -255,9 +255,24 @@
 
           <!-- Footer -->
            <footer class="site-footer">
-            <div class="section-container footer-row">
-                <p class="footer-copy">RHOAIAS.CLICK // BUILT WITH PURE HTML, CSS &amp; JS</p>
-                <a href="#home" class="back-to-top">[ RETURN_TOP ]</a>
+            <div class="section-container footer-stack">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <p class="brand-logo">RHOAIAS<span>.</span></p>
+                        <p class="footer-copy">RHOAIAS.CLICK // Where logic meets creativity. Crafting efficient systems, intuitive experiences, and solutions without unnecessary complexity.</p>
+                    </div>
+
+                    <div class="footer-actions">
+                        <button type="button" class="copy-btn" id="copyDomainBtn">COPY_DOMAIN</button>
+                        <button type="button" class="copy-btn" id="pingNodeBtn">PING_NODE</button>
+                        <a href="#home" class="back-to-top">[ RETURN_TOP ]</a>
+                    </div>
+                </div>
+
+                <div class="footer-meta">
+                    <span class="footer-telemetry" id="footerClock">SYS_CLOCK // --:--:--</span>
+                    <span class="footer-telemetry" id="footerPing">STATUS // NOMINAL</span>
+                </div>
             </div>
            </footer>
 
