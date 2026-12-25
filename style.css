@@ -411,8 +411,10 @@ html {
     }
 
     .nav-links.open {
+        display: flex;
         max-height: 320px;
         opacity: 1;
+        pointer-events: auto;
     }
 
     .nav-link {

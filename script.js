@@ -131,3 +131,58 @@ window.addEventListener('keydown', (e) => {
         closeProjectModal();
     }
 });
+
+// Copy Contact
+const copyEmailBtn = document.getElementById('copyEmailBtn');
+const contactEmail = document.getElementById('contactEmail');
+
+function copyContactEmail() {
+    const email = contactEmail.textContent.trim();
+    if (!navigator.clipboard) return;
+
+    navigator.clipboard.writeText(email).then(() => {
+        copyEmailBtn.textContent = 'COPIED';
+        copyEmailBtn.classList.add('copied');
+        setTimeout(() => {
+            copyEmailBtn.textContent = 'COPY';
+            copyEmailBtn.classList.remove('copied');
+        }, 1800);
+    })
+}
+
+copyEmailBtn.addEventListener('click', copyContactEmail);
+
+// Contact form preview
+const contactForm = document.getElementById('contactForm');
+const formFeedback = document.getElementById('formFeedback');
+
+function handledDispatchSubmit(event) {
+    event.preventDefault();
+    const name = document.getElementById('senderName').value.trim();
+    const message = document.getElementById('senderMessage').value.trim();
+    if (!name || !message) return;
+
+    formFeedback.textContent = `Draft queued for ${name}. Connect Formspree, PHP, or mailto when deploying.`;
+    contactForm.reset();
+}
+
+contactForm.addEventListener('submit', handledDispatchSubmit);
+
+// Scroll spy
+const trackedSections = document.querySelectorAll('main[id], section[id]');
+
+const spyObserver = new IntersectionObserver (
+    (entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute('id');
+            navItems.forEach((link) => {
+                const isMatch = link.getAttribute('href') === `#${id}`;
+                link.classList.toggle('active', isMatch);
+            });
+        });
+    },
+    { rootMargin: '-35% 0px -50% 0px' }
+);
+
+trackedSections.forEach((section) => spyObserver.observe(section));
