@@ -507,6 +507,46 @@ html {
     margin-bottom: 0;
 }
 
+/* Operator portrait & Bio layout */
+.operator-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.15rem;
+    margin-top: 0.9rem;
+}
+
+.operator-avatar {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    object-position: center top;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 243, 255, 0.55);
+    filter: grayscale(85%) contrast(1.1);
+    clip-path: polygon(0 0. calc(100% -10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: filter 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cyber-card:hover .operator-avatar {
+    filter: grayscale(0%) contrast(1.05);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 16px rgba(0, 243, 255, 0.35);
+}
+
+/* Para sa mas maliit na screen */
+@media (max-width: 520px) {
+    .operator-layout{
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .operator-avatar{
+        width: 110px;
+        height: 110px;
+    }
+}
+
 .prompt {
     color: var(--neon-cyan);
     margin-right: 0.35rem;
