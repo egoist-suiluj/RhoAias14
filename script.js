@@ -56,6 +56,15 @@ navItems.forEach((link) => {
     });
 });
 
+// Isara ang mobile menu kapag nag-click/tap sa labas ng header
+document.addEventListener('click', (e) => {
+    const isClickInsideHeader = siteHeader.contains(e.target);
+    if (!isClickInsideHeader && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+    }
+});
+
 // Header depth on scroll
 window.addEventListener('scroll', () => {
     siteHeader.classList.toggle('scrolled', window.scrollY > 24);
