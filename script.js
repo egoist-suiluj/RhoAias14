@@ -116,7 +116,18 @@ const modalLink = document.getElementById('modalLink');
 function openProjectModal(card) {
     modalStack.textContent = card.dataset.stack || 'SPEC';
     modalTitle.textContent = card.dataset.title || 'Project';
-    modalSummary.textContent = card.dataset.summary || '';
+    
+    const rawSummary = (card.dataset.summary || '').replace(/\\n/g, '\n');
+    const paragraphs = rawSummary.split(/\n\s*\n/).filter(Boolean);
+
+    modalSummary.textContent = '';
+    paragraphs.forEach((text) => {
+        const p = document.createElement('p');
+        p.className = 'modal-paragraph';
+        p.textContent = text.trim();
+        modalSummary.appendChild(p);
+    });
+
     modalLink.href = card.dataset.link || '#projects';
     projectModal.hidden = false;
     document.body.style.overflow = 'hidden';
